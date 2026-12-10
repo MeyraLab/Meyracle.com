@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SiteShell } from '../components/SiteShell'
+import { PaymentMethodMarks } from '../components/PaymentMethodMarks'
 import { studio } from '../data/studio'
 import { useI18n } from '../i18n'
 
@@ -95,6 +96,11 @@ export function Pricing() {
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
               {p.purchaseBody}
             </p>
+            <PaymentMethodMarks
+              label={p.paymentMethodsLabel}
+              names={p.paymentNames}
+              className="mt-5"
+            />
           </div>
         </section>
 
