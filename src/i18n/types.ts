@@ -68,7 +68,6 @@ export interface Dictionary {
     intro: string
     inkpaiKicker: string
     openInkpai: string
-    originalPrice: string
     plans: [PlanText, PlanText]
     purchaseTitle: string
     purchaseBody: string
