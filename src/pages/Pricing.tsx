@@ -4,8 +4,8 @@ import { studio } from '../data/studio'
 import { useI18n } from '../i18n'
 
 const planLinks = [
-  { href: 'https://inkpai.meyracle.com', featured: false, originalPrice: undefined },
-  { href: 'https://inkpai.meyracle.com/pricing', featured: true, originalPrice: '¥198' },
+  { href: 'https://inkpai.meyracle.com', featured: false },
+  { href: 'https://inkpai.meyracle.com/pricing', featured: true },
 ]
 
 export function Pricing() {
@@ -56,14 +56,9 @@ export function Pricing() {
                       <span className="ml-1 text-base font-normal tracking-normal text-text-secondary">{plan.period}</span>
                     ) : null}
                   </p>
-                  {plan.priceTag || plan.originalPrice ? (
+                  {plan.priceTag ? (
                     <p className="mt-2 flex flex-wrap gap-x-3 text-sm text-text-secondary">
-                      {plan.priceTag ? <span>{plan.priceTag}</span> : null}
-                      {plan.originalPrice ? (
-                        <span>
-                          {p.originalPrice} <s>{plan.originalPrice}</s>
-                        </span>
-                      ) : null}
+                      <span>{plan.priceTag}</span>
                     </p>
                   ) : null}
                   <p className="mt-3 text-sm font-medium leading-relaxed text-text-primary">{plan.billing}</p>
