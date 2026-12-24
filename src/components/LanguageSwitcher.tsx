@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { LANGUAGES, useI18n } from '../i18n'
+import { Check } from 'lucide-react'
+import { LANGUAGES, useI18n, type Lang } from '../i18n'
 
-const SHORT: Record<string, string> = { zh: '中', en: 'EN', fr: 'FR', ja: '日', ko: '한', es: 'ES' }
+const SHORT: Record<Lang, string> = {
+  zh: '中文',
+  en: 'EN',
+  fr: 'FR',
+  ja: '日本語',
+  ko: '한국어',
+  es: 'ES',
+}
 
 export function LanguageSwitcher() {
   const { lang, setLang, t } = useI18n()
@@ -10,7 +18,7 @@ export function LanguageSwitcher() {
 
   useEffect(() => {
     if (!open) return
-    const onPointer = (event: PointerEvent) => {
+    const onPointer = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
     }
     const onKey = (event: KeyboardEvent) => {
@@ -32,8 +40,8 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t.nav.language}
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex h-9 min-w-9 items-center justify-center px-2 font-serif text-[15px] tracking-[0.04em] transition-colors hover:text-text-primary ${
-          open ? 'text-text-primary' : 'text-text-secondary'
+        className={`apple-press inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full px-3 text-[13px] font-medium tracking-[-0.01em] hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+          open ? 'bg-surface-secondary text-text-primary' : 'text-text-secondary'
         }`}
       >
         {SHORT[lang]}
@@ -42,7 +50,7 @@ export function LanguageSwitcher() {
         <ul
           role="listbox"
           aria-label={t.nav.language}
-          className="absolute right-0 top-full z-50 mt-3 w-48 rounded-[20px] bg-surface px-2 py-3 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]"
+          className="apple-glass absolute right-0 top-full z-50 mt-2 w-48 rounded-[20px] p-1.5"
         >
           {LANGUAGES.map((item) => {
             const active = item.code === lang
@@ -58,12 +66,12 @@ export function LanguageSwitcher() {
                     setLang(item.code)
                     setOpen(false)
                   }}
-                  className={`flex w-full items-baseline justify-between rounded-[14px] px-4 py-2.5 text-left font-serif text-[17px] font-normal transition-colors hover:text-text-primary ${
-                    active ? 'text-text-primary' : 'text-text-muted'
+                  className={`apple-press flex min-h-10 w-full cursor-pointer items-center justify-between rounded-[12px] px-3.5 py-2 text-left text-[14px] hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                    active ? 'bg-surface-secondary font-medium text-text-primary' : 'text-text-secondary'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active ? <span aria-hidden="true" className="h-1 w-1 self-center rounded-full bg-current" /> : null}
+                  {active ? <Check className="h-4 w-4 shrink-0 stroke-[2]" aria-hidden="true" /> : null}
                 </button>
               </li>
             )

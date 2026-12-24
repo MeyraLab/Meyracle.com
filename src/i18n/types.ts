@@ -45,6 +45,8 @@ export interface Dictionary {
     dark: string
     light: string
     language: string
+    back: string
+    loading: string
   }
   home: {
     groups: { app: string; download: string; service: string }

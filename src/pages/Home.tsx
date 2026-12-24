@@ -10,7 +10,7 @@ import { cn } from '../lib/cn'
 import './Home.css'
 
 const cardLinkClassName = cn(
-  'home-product-card__cta mt-6 inline-flex h-12 min-w-12 items-center justify-center self-start rounded-full bg-cta px-5 text-[13px] font-medium text-cta-text',
+  'apple-press mt-6 inline-flex min-h-11 items-center justify-center self-start rounded-full bg-cta px-5 text-[14px] font-medium tracking-[-0.01em] text-cta-text hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
 )
 
 function HomeCardEntry({ item }: { item: HomeCard }) {
@@ -58,8 +58,7 @@ function HomeProductCard({ item }: { item: HomeCard }) {
     )
 
     return (
-      <article className="home-product-card flex h-full flex-col rounded-[28px] bg-surface">
-        <div className="home-product-card__shine" aria-hidden="true" />
+      <article className="apple-card home-product-card flex h-full flex-col">
         {item.external ? (
           <a
             href={item.href}
@@ -80,13 +79,12 @@ function HomeProductCard({ item }: { item: HomeCard }) {
   }
 
   return (
-    <article className="home-product-card flex h-full flex-col rounded-[28px] bg-surface">
-      <div className="home-product-card__shine" aria-hidden="true" />
+    <article className="apple-card home-product-card flex h-full flex-col">
       <div className="home-product-card__body flex h-full flex-1 flex-col p-6 sm:p-7">
-        <p className="home-product-card__kicker text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted">
           {item.kicker}
         </p>
-        <h3 className="mt-3 text-xl font-medium tracking-tight text-text-primary">{item.name}</h3>
+        <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-text-primary">{item.name}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{item.solves}</p>
         <HomeCardEntry item={item} />
       </div>
@@ -101,8 +99,8 @@ export function Home() {
 
   return (
     <SiteShell>
-      <section className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
-        <h1 className="max-w-2xl break-normal text-3xl font-medium tracking-[-0.04em] text-text-primary sm:text-4xl sm:leading-tight">
+      <section className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20 sm:pb-14">
+        <h1 className="max-w-2xl break-normal text-3xl font-semibold tracking-[-0.03em] text-text-primary sm:text-[40px] sm:leading-[1.15]">
           {studio.tagline}
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary">{studio.description}</p>
@@ -110,17 +108,17 @@ export function Home() {
 
       <div className="home-product-entrance">
         {groups.map((group) => (
-          <section key={group.id} className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">{group.label}</h2>
-            <div
-              className={`mt-5 grid gap-4 ${
-                group.items.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : group.items.length === 2 ? 'sm:grid-cols-2' : ''
-              }`}
-            >
+          <section key={group.id} className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
+            <h2 className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+              {group.label}
+            </h2>
+            <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {group.items.map((item) => (
-                <HomeProductCard key={item.id} item={item} />
+                <li key={item.id} className="h-full">
+                  <HomeProductCard item={item} />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
       </div>

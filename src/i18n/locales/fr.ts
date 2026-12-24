@@ -46,6 +46,8 @@ export const fr: Dictionary = {
     dark: 'Sombre',
     light: 'Clair',
     language: 'Langue',
+    back: 'Retour',
+    loading: 'Chargement',
   },
   home: {
     groups: { app: 'Produits', download: 'Boutique', service: 'Services' },

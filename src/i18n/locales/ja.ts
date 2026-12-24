@@ -46,6 +46,8 @@ export const ja: Dictionary = {
     dark: 'ダーク',
     light: 'ライト',
     language: '言語',
+    back: '戻る',
+    loading: '読み込み中',
   },
   home: {
     groups: { app: 'プロダクト', download: 'ストア', service: 'サービス' },
