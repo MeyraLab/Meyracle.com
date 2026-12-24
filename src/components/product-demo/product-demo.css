@@ -642,6 +642,7 @@ html[data-theme='dark'] .mac-demo-window {
   left: 0;
   display: grid;
   grid-template-columns: repeat(3, max-content);
+  grid-template-rows: repeat(3, max-content);
   width: max-content;
   will-change: transform;
   transform: translate3d(0, 0, 0);
