@@ -63,7 +63,6 @@ export const es: Dictionary = {
     notFound: 'No encontramos este producto',
     viewCatalog: 'Ver todos los productos',
     viewPricing: 'Precios y ventajas',
-    viewSource: 'Ver código fuente →',
   },
   pricing: {
     eyebrow: 'Precios',

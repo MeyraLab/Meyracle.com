@@ -31,7 +31,6 @@ export interface Offering {
   /** Where the product currently runs. Hub pages describe; they do not swallow the app. */
   appUrl?: string
   pricingPath?: string
-  repoUrl?: string
 }
 
 export const studio: Studio = {
@@ -61,7 +60,6 @@ export const offerings: Offering[] = [
     cta: '打开 Inkpai',
     appUrl: 'https://inkpai.meyracle.com',
     pricingPath: '/pricing',
-    repoUrl: 'https://github.com/MeyraLab/inkpai',
   },
   {
     id: 'imageexcerpt',
@@ -76,7 +74,6 @@ export const offerings: Offering[] = [
     howTo: '贴上文字，选择样式，保存图片。',
     cta: '打开图片书摘',
     appUrl: 'https://bk.meyracle.com',
-    repoUrl: 'https://github.com/MeyraLab/imageexcerpt',
   },
 ]
 

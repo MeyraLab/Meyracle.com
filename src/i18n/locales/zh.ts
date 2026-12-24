@@ -63,7 +63,6 @@ export const zh: Dictionary = {
     notFound: '未找到该产品',
     viewCatalog: '查看产品目录',
     viewPricing: '查看价格与权益',
-    viewSource: '查看源码 →',
   },
   pricing: {
     eyebrow: '定价',
