@@ -63,7 +63,6 @@ export const ja: Dictionary = {
     notFound: 'プロダクトが見つかりません',
     viewCatalog: 'プロダクト一覧を見る',
     viewPricing: '料金と特典を見る',
-    viewSource: 'ソースコードを見る →',
   },
   pricing: {
     eyebrow: '料金',

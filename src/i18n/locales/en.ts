@@ -63,7 +63,6 @@ export const en: Dictionary = {
     notFound: 'Product not found',
     viewCatalog: 'See all products',
     viewPricing: 'Pricing and plans',
-    viewSource: 'View source →',
   },
   pricing: {
     eyebrow: 'Pricing',

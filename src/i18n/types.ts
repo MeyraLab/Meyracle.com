@@ -62,7 +62,6 @@ export interface Dictionary {
     notFound: string
     viewCatalog: string
     viewPricing: string
-    viewSource: string
   }
   pricing: {
     eyebrow: string

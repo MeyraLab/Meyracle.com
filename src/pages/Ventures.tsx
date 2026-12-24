@@ -118,16 +118,6 @@ export function VenturePage() {
                 {t.products.viewPricing}
               </Link>
             ) : null}
-            {item.repoUrl ? (
-              <a
-                href={item.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apple-press inline-flex min-h-11 items-center rounded-full px-4 text-[14px] font-medium text-text-secondary hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                {t.products.viewSource}
-              </a>
-            ) : null}
           </div>
         </article>
       </main>

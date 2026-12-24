@@ -63,7 +63,6 @@ export const ko: Dictionary = {
     notFound: '제품을 찾을 수 없습니다',
     viewCatalog: '전체 제품 보기',
     viewPricing: '요금과 혜택 보기',
-    viewSource: '소스 코드 보기 →',
   },
   pricing: {
     eyebrow: '요금',

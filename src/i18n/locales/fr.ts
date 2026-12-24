@@ -63,7 +63,6 @@ export const fr: Dictionary = {
     notFound: 'Produit introuvable',
     viewCatalog: 'Voir tous les produits',
     viewPricing: 'Tarifs et avantages',
-    viewSource: 'Voir le code source →',
   },
   pricing: {
     eyebrow: 'Tarifs',
