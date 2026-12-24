@@ -46,6 +46,8 @@ export const en: Dictionary = {
     dark: 'Dark',
     light: 'Light',
     language: 'Language',
+    back: 'Back',
+    loading: 'Loading',
   },
   home: {
     groups: { app: 'Products', download: 'Shop', service: 'Services' },

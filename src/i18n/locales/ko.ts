@@ -46,6 +46,8 @@ export const ko: Dictionary = {
     dark: '다크',
     light: '라이트',
     language: '언어',
+    back: '뒤로',
+    loading: '불러오는 중',
   },
   home: {
     groups: { app: '제품', download: '스토어', service: '서비스' },

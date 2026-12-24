@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Moon, Sun } from 'lucide-react'
 import { studio } from '../data/studio'
 import { useOfferings, useStudio } from '../data/localized'
 import { useI18n } from '../i18n'
@@ -7,7 +8,9 @@ import { LanguageSwitcher } from './LanguageSwitcher'
 import { applyTheme, saveTheme, type Theme } from '../theme'
 
 export function SiteShell({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false)
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  const { pathname } = useLocation()
+  const open = menuPath === pathname
   const { t } = useI18n()
   const offerings = useOfferings()
   const localStudio = useStudio()
@@ -20,6 +23,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   )
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuPath(null)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
   const toggleTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light'
     applyTheme(nextTheme)
@@ -28,121 +40,134 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-text-primary [html[data-theme=dark]_&]:bg-transparent">
-      <header className="sticky top-0 z-50 border-b border-border bg-canvas/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="text-[15px] font-semibold tracking-tight text-text-primary">
+    <div className="apple-safe-bottom min-h-dvh bg-canvas text-text-primary [html[data-theme=dark]_&]:bg-transparent">
+      <header className="apple-header sticky top-0 z-50">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
+          <Link
+            to="/"
+            className="apple-press -ml-2 inline-flex min-h-11 items-center rounded-full px-2 text-[15px] font-semibold tracking-[-0.015em] text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
             {studio.name}
           </Link>
-          <div className="flex items-center gap-3 md:gap-6">
-          <nav className="hidden items-center gap-8 text-[13px] text-text-secondary md:flex">
-            {nav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `transition-colors hover:text-text-primary ${isActive ? 'text-text-primary' : ''}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <LanguageSwitcher />
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-text-primary md:hidden"
-            aria-expanded={open}
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
-            <span className="flex flex-col items-center justify-center gap-[5px]">
-              <span className={`block h-[1.5px] w-[18px] bg-text-primary transition ${open ? 'translate-y-[3.25px] rotate-45' : ''}`} />
-              <span className={`block h-[1.5px] w-[18px] bg-text-primary transition ${open ? '-translate-y-[3.25px] -rotate-45' : ''}`} />
-            </span>
-          </button>
-          </div>
-        </div>
-        {open ? (
-          <div className="border-t border-border px-4 py-4 md:hidden">
-            <div className="flex flex-col gap-3 text-sm">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <nav className="hidden items-center gap-1 text-[13px] md:flex">
               {nav.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `py-1 ${isActive ? 'text-text-primary' : 'text-text-secondary'}`
+                    `apple-press inline-flex min-h-9 items-center rounded-full px-3.5 font-medium tracking-[-0.01em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                      isActive
+                        ? 'bg-surface-secondary text-text-primary'
+                        : 'text-text-secondary hover:bg-surface-secondary/70 hover:text-text-primary'
+                    }`
                   }
                 >
                   {item.label}
                 </NavLink>
               ))}
-            </div>
+            </nav>
+            <LanguageSwitcher />
+            <button
+              type="button"
+              className="apple-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-text-primary hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+              aria-expanded={open}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+              onClick={() => setMenuPath((prev) => (prev === pathname ? null : pathname))}
+            >
+              <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
+              <span className="flex flex-col items-center justify-center gap-[5px]">
+                <span
+                  className={`block h-[1.5px] w-[18px] rounded-full bg-text-primary transition-transform duration-300 ease-out ${
+                    open ? 'translate-y-[3.25px] rotate-45' : ''
+                  }`}
+                />
+                <span
+                  className={`block h-[1.5px] w-[18px] rounded-full bg-text-primary transition-transform duration-300 ease-out ${
+                    open ? '-translate-y-[3.25px] -rotate-45' : ''
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
+        </div>
+        {open ? (
+          <div className="apple-glass mx-3 mb-3 rounded-[20px] p-2 md:hidden">
+            <nav className="flex flex-col gap-1">
+              {nav.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMenuPath(null)}
+                  className={({ isActive }) =>
+                    `apple-press flex min-h-11 items-center rounded-[12px] px-3.5 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                      isActive
+                        ? 'bg-surface-secondary text-text-primary'
+                        : 'text-text-secondary hover:bg-surface-secondary/70 hover:text-text-primary'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
         ) : null}
       </header>
+
       {children}
-      <footer className="bg-canvas [html[data-theme=dark]_&]:bg-transparent">
-        <div className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-24">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.35fr)] lg:gap-16">
-            <div className="flex flex-col lg:min-h-64">
+
+      <footer className="border-t border-border bg-canvas [html[data-theme=dark]_&]:bg-transparent">
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 lg:pt-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.35fr)] lg:gap-16">
+            <div className="flex flex-col lg:min-h-56">
               <div>
-                <Link to="/" className="font-serif text-xl font-light tracking-tight text-text-primary">
+                <Link
+                  to="/"
+                  className="text-[17px] font-semibold tracking-[-0.02em] text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
                   {studio.name}
                 </Link>
-                <p className="mt-3 max-w-[18rem] text-[11px] text-text-secondary">{localStudio.tagline}</p>
-                <p className="mt-2 text-[11px] text-text-muted">© {new Date().getFullYear()}</p>
+                <p className="mt-2.5 max-w-[18rem] text-[13px] leading-relaxed text-text-secondary">
+                  {localStudio.tagline}
+                </p>
+                <p className="mt-2 text-[12px] text-text-muted">© {new Date().getFullYear()} {studio.name}</p>
               </div>
 
-              <div className="mt-auto flex items-center gap-3 pt-12 lg:pt-16">
+              <div className="mt-auto pt-8 lg:pt-12">
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-border-strong hover:text-text-primary"
+                  className="apple-press inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-[13px] font-medium text-text-secondary hover:border-border-strong hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label={theme === 'light' ? t.nav.toDark : t.nav.toLight}
                   aria-pressed={theme === 'dark'}
                   title={theme === 'light' ? t.nav.toDark : t.nav.toLight}
                 >
                   {theme === 'light' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <Moon className="h-3.5 w-3.5 stroke-[1.75]" aria-hidden="true" />
                   ) : (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.6" />
-                      <path
-                        d="M12 2.5V5M12 19V21.5M21.5 12H19M5 12H2.5M18.7 5.3 17 7M7 17l-1.7 1.7M18.7 18.7 17 17M7 7 5.3 5.3"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <Sun className="h-3.5 w-3.5 stroke-[1.75]" aria-hidden="true" />
                   )}
+                  <span>{theme === 'light' ? t.nav.dark : t.nav.light}</span>
                 </button>
-                <span className="text-[11px] text-text-muted">
-                  {theme === 'light' ? t.nav.dark : t.nav.light}
-                </span>
               </div>
             </div>
 
             <nav
               aria-label={t.nav.footerNav}
-              className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3"
+              className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3"
             >
               <div className="min-w-0">
-                <p className="font-serif text-sm font-light text-text-primary">{t.nav.products}</p>
-                <ul className="mt-4 space-y-2.5 text-[11px] text-text-secondary">
+                <p className="text-[13px] font-semibold tracking-[-0.01em] text-text-primary">
+                  {t.nav.products}
+                </p>
+                <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-secondary">
                   {offerings.map((item) => (
                     <li key={item.id}>
-                      <Link to={`/products/${item.slug}`} className="transition-colors hover:text-text-primary">
+                      <Link
+                        to={`/products/${item.slug}`}
+                        className="transition-colors hover:text-text-primary"
+                      >
                         {item.name}
                       </Link>
                     </li>
@@ -151,15 +176,23 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </div>
 
               <div className="min-w-0">
-                <p className="font-serif text-sm font-light text-text-primary">{t.nav.contact}</p>
-                <ul className="mt-4 space-y-2.5 text-[11px] text-text-secondary">
+                <p className="text-[13px] font-semibold tracking-[-0.01em] text-text-primary">
+                  {t.nav.contact}
+                </p>
+                <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-secondary">
                   <li>
-                    <a href={`mailto:${studio.email}`} className="transition-colors hover:text-text-primary">
+                    <a
+                      href={`mailto:${studio.email}`}
+                      className="transition-colors hover:text-text-primary"
+                    >
                       {t.nav.support}
                     </a>
                   </li>
                   <li>
-                    <a href={`mailto:${studio.hello}`} className="transition-colors hover:text-text-primary">
+                    <a
+                      href={`mailto:${studio.hello}`}
+                      className="transition-colors hover:text-text-primary"
+                    >
                       {t.nav.partnership}
                     </a>
                   </li>
@@ -167,8 +200,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </div>
 
               <div className="min-w-0">
-                <p className="font-serif text-sm font-light text-text-primary">{t.nav.other}</p>
-                <ul className="mt-4 space-y-2.5 text-[11px] text-text-secondary">
+                <p className="text-[13px] font-semibold tracking-[-0.01em] text-text-primary">
+                  {t.nav.other}
+                </p>
+                <ul className="mt-3.5 space-y-2.5 text-[13px] text-text-secondary">
                   <li>
                     <Link to="/pricing" className="transition-colors hover:text-text-primary">
                       {t.nav.pricing}
@@ -198,5 +233,3 @@ export function SiteShell({ children }: { children: ReactNode }) {
     </div>
   )
 }
-
-

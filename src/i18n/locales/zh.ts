@@ -46,6 +46,8 @@ export const zh: Dictionary = {
     dark: '暗色',
     light: '浅色',
     language: '语言',
+    back: '返回',
+    loading: '加载中',
   },
   home: {
     groups: { app: '当前产品', download: '商品', service: '服务' },

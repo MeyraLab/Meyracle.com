@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { BackButton } from '../components/BackButton'
 import { SiteShell } from '../components/SiteShell'
 import { studio } from '../data/studio'
 import { useI18n } from '../i18n'
@@ -28,20 +29,23 @@ function LegalPage({
 }) {
   return (
     <SiteShell>
-      <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <article>
-          <header className="border-b border-border pb-10 sm:pb-12">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">
+      <main className="mx-auto max-w-3xl px-4 pt-6 pb-20 sm:px-6 sm:pt-10 sm:pb-28">
+        <div className="mb-6 sm:mb-8">
+          <BackButton fallbackTo="/" />
+        </div>
+        <article className="apple-card p-6 sm:p-10">
+          <header className="border-b border-border pb-8 sm:pb-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted">
               {eyebrow}
             </p>
-            <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] text-text-primary sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-text-primary sm:text-4xl">
               {title}
             </h1>
-            <p className="mt-4 text-sm text-text-muted">
+            <p className="mt-3 text-sm text-text-muted">
               最后更新：<time dateTime="2026-09-17">2026 年 9 月 17 日</time>
             </p>
           </header>
-          <div className="mt-10 space-y-10 text-[15px] leading-7 text-text-secondary sm:mt-12 sm:space-y-12 sm:text-base sm:leading-8">
+          <div className="mt-8 space-y-10 text-[15px] leading-7 text-text-secondary sm:mt-10 sm:space-y-11 sm:text-base sm:leading-8">
             {children}
           </div>
         </article>
@@ -59,7 +63,7 @@ function LegalSection({
 }) {
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-medium tracking-[-0.02em] text-text-primary sm:text-2xl">
+      <h2 className="text-xl font-semibold tracking-[-0.02em] text-text-primary sm:text-2xl">
         {title}
       </h2>
       {children}
@@ -76,7 +80,7 @@ function LegalSubsection({
 }) {
   return (
     <div className="space-y-3">
-      <h3 className="text-base font-medium text-text-primary sm:text-lg">{title}</h3>
+      <h3 className="text-base font-semibold text-text-primary sm:text-lg">{title}</h3>
       {children}
     </div>
   )
@@ -94,31 +98,42 @@ export function About() {
   const { t } = useI18n()
   return (
     <SiteShell>
-      <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted">{t.about.eyebrow}</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] text-text-primary sm:text-5xl">
-          {t.about.title}
-        </h1>
-        <div className="mt-8 space-y-8 text-base leading-relaxed text-text-secondary">
-          <p>
-            {t.about.intro}
-          </p>
-          <section className="space-y-3">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-text-primary">MEYRA</h2>
-            <p>{t.about.meyraBody}</p>
-          </section>
-          <section className="space-y-3">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-text-primary">{t.about.contactTitle}</h2>
-            <p>
-              {t.about.wechat} <span className="font-mono font-medium text-text-primary">{studio.wechat}</span>
-              <br />
-              {t.about.email}{' '}
-              <a href={`mailto:${studio.email}`} className="font-mono text-text-primary hover:underline">
-                {studio.email}
-              </a>
-            </p>
-          </section>
+      <main className="mx-auto max-w-3xl px-4 pt-6 pb-20 sm:px-6 sm:pt-10 sm:pb-28">
+        <div className="mb-6 sm:mb-8">
+          <BackButton fallbackTo="/" />
         </div>
+        <article className="apple-card p-6 sm:p-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted">
+            {t.about.eyebrow}
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-text-primary sm:text-4xl">
+            {t.about.title}
+          </h1>
+          <div className="mt-7 space-y-8 text-base leading-relaxed text-text-secondary">
+            <p>{t.about.intro}</p>
+            <section className="space-y-2.5 border-t border-border pt-7">
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">MEYRA</h2>
+              <p>{t.about.meyraBody}</p>
+            </section>
+            <section className="space-y-2.5 border-t border-border pt-7">
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">
+                {t.about.contactTitle}
+              </h2>
+              <p>
+                {t.about.wechat}{' '}
+                <span className="font-mono font-medium text-text-primary">{studio.wechat}</span>
+                <br />
+                {t.about.email}{' '}
+                <a
+                  href={`mailto:${studio.email}`}
+                  className="font-medium text-text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-text-primary"
+                >
+                  {studio.email}
+                </a>
+              </p>
+            </section>
+          </div>
+        </article>
       </main>
     </SiteShell>
   )
@@ -740,14 +755,22 @@ export function NotFound() {
   const { t } = useI18n()
   return (
     <SiteShell>
-      <main className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="text-3xl font-medium tracking-[-0.04em] text-text-primary">{t.notFound.title}</h1>
-        <Link to="/" className="mt-5 inline-block text-sm text-text-secondary hover:text-text-primary">
-          {t.notFound.back}
-        </Link>
+      <main className="mx-auto max-w-2xl px-4 pt-6 pb-24 sm:px-6 sm:pt-10">
+        <div className="mb-8">
+          <BackButton fallbackTo="/" />
+        </div>
+        <div className="apple-card p-8 text-center sm:p-12">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-text-primary">
+            {t.notFound.title}
+          </h1>
+          <Link
+            to="/"
+            className="apple-press mt-6 inline-flex min-h-11 items-center rounded-full bg-cta px-6 text-[14px] font-medium text-cta-text hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            {t.notFound.back}
+          </Link>
+        </div>
       </main>
     </SiteShell>
   )
 }
-
-
