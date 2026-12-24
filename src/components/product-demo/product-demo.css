@@ -649,13 +649,13 @@ html[data-theme='dark'] .mac-demo-window {
 
 .inkpai-canvas__block {
   display: grid;
-  grid-template-columns: repeat(2, 40cqw);
-  gap: 2.4cqw;
-  padding: 2.4cqw;
+  grid-template-columns: repeat(3, 26cqw);
+  gap: 2.2cqw;
+  padding: 2.2cqw;
 }
 
 .inkpai-canvas__card {
-  width: 40cqw;
+  width: 26cqw;
 }
 
 .inkpai-canvas__photo {
