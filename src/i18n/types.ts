@@ -72,6 +72,7 @@ export interface Dictionary {
     plans: [PlanText, PlanText]
     purchaseTitle: string
     purchaseBody: string
+    referralNote: string
     paymentMethodsLabel: string
     paymentNames: Record<'visa' | 'mastercard' | 'applePay' | 'googlePay' | 'wechatPay' | 'alipay', string>
     excerptKicker: string

@@ -124,6 +124,9 @@ export function Pricing() {
             <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-text-secondary">
               {p.purchaseBody}
             </p>
+            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-text-secondary">
+              {p.referralNote}
+            </p>
             <PaymentMethodMarks
               label={p.paymentMethodsLabel}
               names={p.paymentNames}
