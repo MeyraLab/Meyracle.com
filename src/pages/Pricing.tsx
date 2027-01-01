@@ -95,7 +95,7 @@ export function Pricing() {
                         className="mt-0.5 h-4 w-4 shrink-0 stroke-[2] text-text-primary"
                         aria-hidden="true"
                       />
-                      <span>{feature}</span>
+                      <span className="min-w-0">{feature}</span>
                     </li>
                   ))}
                 </ul>
