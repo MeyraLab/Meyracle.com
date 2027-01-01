@@ -3,15 +3,15 @@ import type { Dictionary } from '../types'
 export const en: Dictionary = {
   htmlLang: 'en',
   studio: {
-    tagline: 'Digital products, independently made',
-    description: 'Made by MEYRA. Currently Inkpai and Quote Cards.',
+    tagline: 'Digital products and online tools',
+    description: 'Inkpai is an AI platform by Meyracle for formatting WeChat Official Account articles. Meyracle also makes Quote Cards.',
   },
   offerings: {
     inkpai: {
       name: 'Inkpai',
-      kicker: 'WeChat article formatter',
-      tagline: 'Formatting for WeChat articles',
-      summary: 'Paste in your article, pick a style, then copy it into your WeChat Official Account editor.',
+      kicker: 'AI platform for WeChat articles',
+      tagline: 'AI formatting for WeChat articles',
+      summary: 'Inkpai is an AI platform by Meyracle for formatting WeChat Official Account articles. Paste in your article, pick a style, then copy it into your WeChat editor.',
       audience: 'For people who publish their own WeChat articles.',
       howTo: 'Paste your article, pick a style, and copy it into the WeChat editor.',
       cta: 'Open Inkpai',
@@ -59,7 +59,7 @@ export const en: Dictionary = {
   products: {
     eyebrow: 'Products',
     title: 'All products',
-    intro: 'Inkpai formats WeChat articles. Quote Cards turns text into images.',
+    intro: 'Inkpai is an AI platform by Meyracle for formatting WeChat Official Account articles. Quote Cards turns text into images.',
     notFound: 'Product not found',
     viewCatalog: 'See all products',
     viewPricing: 'Pricing and plans',
@@ -67,17 +67,17 @@ export const en: Dictionary = {
   pricing: {
     eyebrow: 'Pricing',
     title: 'Pricing and plans',
-    intro: 'Inkpai has a free Basic plan and a Plus plan you buy once for 12 months of access. Quote Cards is free.',
+    intro: 'Inkpai has a free plan and Inkpai Plus, which you buy once for 12 months of access. Quote Cards is free.',
     inkpaiKicker: 'WeChat article formatter',
     openInkpai: 'Open Inkpai →',
     plans: [
       {
-        name: 'Inkpai Basic',
+        name: 'Free plan',
         price: 'Free',
         billing: 'No payment needed',
-        description: 'Everything you need to format a WeChat article.',
-        features: ['The full set of core formatting tools', '8 basic themes', 'Images, tables and mobile preview', 'One-click copy to WeChat', 'Drafts saved locally as you go'],
-        action: 'Use Basic',
+        description: 'The core tools you need to format a WeChat article.',
+        features: ['The full set of core formatting tools', '8 basic themes and basic templates', 'Built-in basic model (fills fixed template slots)', 'Bring your own model (API key, no platform credits used)', 'One-click copy to WeChat'],
+        action: 'Use the free plan',
       },
       {
         name: 'Inkpai Plus',
@@ -85,14 +85,15 @@ export const en: Dictionary = {
         period: '/ 12 months',
         priceTag: 'Limited time',
         billing: 'A one-time purchase of 12 months of access. It doesn’t renew automatically; to keep using Plus after it ends, simply buy it again.',
-        description: 'For creators who want more layouts and export options.',
-        features: ['Everything in Basic', 'AI-assisted article formatting', 'Premium Plus styles and components', 'Tools for laying out images and assets', 'Member features updated throughout your plan'],
+        description: 'Everything in the free plan, for creators who want the professional model and more templates.',
+        features: ['Everything in the free plan', 'Built-in professional model (adjusts template modules dynamically for deeper formatting)', '1,000 credits a month: each professional-model formatting run uses 10 credits, up to 150 a day; credits reset the next month and don’t roll over', 'When credits run out, formatting switches back to the basic model, or you can use your own model', 'All premium styles and templates', 'Watermark-free export (social cards without the Inkpai footer)', '1 GB of cloud document storage'],
         action: 'Buy now',
       },
     ],
     purchaseTitle: 'Buying and activation',
     purchaseBody:
       'Sign in to your Inkpai account, then pay. Access is tied to your current account. Prices are in US dollars; the final amount is as shown on the Waffo checkout page.',
+    referralNote: 'Invite friends: when a friend signs up and signs in for the first time through your invite link, you both get 3 days of Plus, including all paid templates and 50 professional-model credits a day. Each account can receive this up to 10 times a month.',
     paymentMethodsLabel: 'Supported payment methods',
     paymentNames: {
       visa: 'Visa',
@@ -116,8 +117,8 @@ export const en: Dictionary = {
   about: {
     eyebrow: 'About',
     title: 'About Meyracle',
-    intro: 'Meyracle is a product brand built and run independently by MEYRA. It currently includes Inkpai and Quote Cards.',
-    meyraBody: 'Handles product, design and development. New products will live here on Meyracle as they’re finished.',
+    intro: 'Meyracle is a product brand. Inkpai is an AI platform by Meyracle for formatting WeChat Official Account articles, alongside Quote Cards.',
+    meyraBody: 'Product, design and development. New products will join Meyracle as they’re finished.',
     contactTitle: 'Contact',
     wechat: 'WeChat',
     email: 'Email',

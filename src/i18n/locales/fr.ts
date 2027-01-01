@@ -3,15 +3,15 @@ import type { Dictionary } from '../types'
 export const fr: Dictionary = {
   htmlLang: 'fr',
   studio: {
-    tagline: 'Des produits numériques conçus en indépendant',
-    description: 'Conçus par MEYRA. Pour l’instant : Inkpai et Citations en image.',
+    tagline: 'Produits numériques et outils en ligne',
+    description: 'Inkpai est la plateforme d’IA de Meyracle pour la mise en page d’articles de comptes officiels WeChat. Meyracle propose aussi Citations en image.',
   },
   offerings: {
     inkpai: {
       name: 'Inkpai',
-      kicker: 'Mise en page pour WeChat',
-      tagline: 'Mise en page d’articles WeChat',
-      summary: 'Collez votre article, choisissez un style, puis copiez-le dans l’éditeur de votre compte officiel WeChat.',
+      kicker: 'Plateforme d’IA pour articles WeChat',
+      tagline: 'Mise en page par IA d’articles WeChat',
+      summary: 'Inkpai est la plateforme d’IA de Meyracle pour la mise en page d’articles de comptes officiels WeChat. Collez votre article, choisissez un style, puis copiez-le dans l’éditeur WeChat.',
       audience: 'Pour celles et ceux qui publient eux-mêmes leurs articles WeChat.',
       howTo: 'Collez l’article, choisissez un style, copiez-le dans l’éditeur WeChat.',
       cta: 'Ouvrir Inkpai',
@@ -59,7 +59,7 @@ export const fr: Dictionary = {
   products: {
     eyebrow: 'Produits',
     title: 'Tous les produits',
-    intro: 'Inkpai met en page vos articles WeChat ; Citations en image transforme vos textes en images.',
+    intro: 'Inkpai est la plateforme d’IA de Meyracle pour la mise en page d’articles de comptes officiels WeChat ; Citations en image transforme vos textes en images.',
     notFound: 'Produit introuvable',
     viewCatalog: 'Voir tous les produits',
     viewPricing: 'Tarifs et avantages',
@@ -67,17 +67,17 @@ export const fr: Dictionary = {
   pricing: {
     eyebrow: 'Tarifs',
     title: 'Tarifs et avantages',
-    intro: 'Inkpai propose une formule Essentiel gratuite et une formule Plus, achetée une fois pour 12 mois d’accès. Citations en image est gratuit.',
+    intro: 'Inkpai propose une formule gratuite et Inkpai Plus, acheté une fois pour 12 mois d’accès. Citations en image est gratuit.',
     inkpaiKicker: 'Mise en page pour WeChat',
     openInkpai: 'Ouvrir Inkpai →',
     plans: [
       {
-        name: 'Inkpai Essentiel',
+        name: 'Formule gratuite',
         price: 'Gratuit',
         billing: 'Aucun paiement',
-        description: 'L’essentiel pour mettre en page un article WeChat.',
-        features: ['Tous les outils de mise en page de base', '8 thèmes de base', 'Images, tableaux et aperçu mobile', 'Copie vers WeChat en un clic', 'Brouillons enregistrés automatiquement en local'],
-        action: 'Utiliser Essentiel',
+        description: 'L’essentiel pour mettre en page un article WeChat au quotidien.',
+        features: ['Tous les outils de mise en page de base', '8 thèmes de base et modèles de base', 'Modèle de base intégré (remplit les emplacements fixes du modèle)', 'Votre propre modèle (clé API, sans consommer de crédits)', 'Copie vers WeChat en un clic'],
+        action: 'Utiliser la formule gratuite',
       },
       {
         name: 'Inkpai Plus',
@@ -85,14 +85,15 @@ export const fr: Dictionary = {
         period: '/ 12 mois',
         priceTag: 'Offre limitée',
         billing: 'Achat unique de 12 mois d’accès, sans renouvellement automatique. À l’échéance, il suffit de racheter pour continuer.',
-        description: 'Pour les créateurs qui veulent plus de mises en page et d’options d’export.',
-        features: ['Tout ce qu’offre Essentiel', 'Mise en page assistée par IA', 'Styles et composants avancés Plus', 'Outils de mise en page pour images et visuels', 'Fonctionnalités membres mises à jour pendant toute la période'],
+        description: 'Tout ce qu’offre la formule gratuite, pour les créateurs qui veulent le modèle professionnel et plus de modèles.',
+        features: ['Tout ce qu’offre la formule gratuite', 'Modèle professionnel intégré (ajuste dynamiquement les modules du modèle pour une mise en page approfondie)', '1 000 crédits par mois : chaque mise en page avec le modèle professionnel coûte 10 crédits, dans la limite de 150 par jour ; les crédits sont réinitialisés le mois suivant, sans report', 'Une fois les crédits épuisés, la mise en page repasse au modèle de base, ou vous pouvez utiliser votre propre modèle', 'Tous les styles avancés et les plus beaux modèles', 'Export sans filigrane (cartes sociales sans le pied de page Inkpai)', '1 Go d’espace pour les documents dans le cloud'],
         action: 'Acheter maintenant',
       },
     ],
     purchaseTitle: 'Achat et activation',
     purchaseBody:
       'Connectez-vous à votre compte Inkpai, puis payez. L’accès est lié au compte actuel. Les prix sont en dollars américains ; le montant final est celui affiché sur la page de paiement Waffo.',
+    referralNote: 'Parrainage : lorsqu’un ami s’inscrit et se connecte pour la première fois via votre lien d’invitation, vous recevez chacun 3 jours de Plus, avec tous les modèles payants et 50 crédits de modèle professionnel par jour. Chaque compte peut en bénéficier au plus 10 fois par mois.',
     paymentMethodsLabel: 'Moyens de paiement acceptés',
     paymentNames: {
       visa: 'Visa',
@@ -116,8 +117,8 @@ export const fr: Dictionary = {
   about: {
     eyebrow: 'À propos',
     title: 'À propos de Meyracle',
-    intro: 'Meyracle est une marque de produits conçue et gérée en indépendant par MEYRA. Elle regroupe pour l’instant Inkpai et Citations en image.',
-    meyraBody: 'S’occupe du produit, du design et du développement. Les nouveaux produits rejoindront Meyracle au fil de leur sortie.',
+    intro: 'Meyracle est une marque de produits. Inkpai est la plateforme d’IA de Meyracle pour la mise en page d’articles de comptes officiels WeChat, aux côtés de Citations en image.',
+    meyraBody: 'Produit, design et développement. Les nouveaux produits rejoindront Meyracle au fil de leur sortie.',
     contactTitle: 'Contact',
     wechat: 'WeChat',
     email: 'E-mail',

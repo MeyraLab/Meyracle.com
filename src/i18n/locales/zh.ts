@@ -3,15 +3,15 @@ import type { Dictionary } from '../types'
 export const zh: Dictionary = {
   htmlLang: 'zh-CN',
   studio: {
-    tagline: '独立开发的数字产品',
-    description: '由 MEYRA 开发，目前包括 Inkpai 与图片书摘。',
+    tagline: '数字产品与在线工具',
+    description: 'Inkpai 是 Meyracle 旗下的 AI 公众号排版平台。目前还包括图片书摘。',
   },
   offerings: {
     inkpai: {
       name: 'Inkpai',
-      kicker: '微信公众号排版工具',
-      tagline: '公众号文章排版',
-      summary: '把文章贴入，选好样式，再复制到公众号后台。',
+      kicker: 'AI 公众号排版平台',
+      tagline: 'AI 公众号排版',
+      summary: 'Inkpai 是 Meyracle 旗下的 AI 公众号排版平台。贴入文章，选好样式，再复制到公众号后台。',
       audience: '适合自己发布公众号文章的人。',
       howTo: '贴入文章，选择样式，复制到公众号后台。',
       cta: '打开 Inkpai',
@@ -59,7 +59,7 @@ export const zh: Dictionary = {
   products: {
     eyebrow: '产品',
     title: '产品目录',
-    intro: 'Inkpai 用于公众号文章排版；图片书摘用于文字成图。',
+    intro: 'Inkpai 是 Meyracle 旗下的 AI 公众号排版平台；图片书摘用于文字成图。',
     notFound: '未找到该产品',
     viewCatalog: '查看产品目录',
     viewPricing: '查看价格与权益',
@@ -67,16 +67,16 @@ export const zh: Dictionary = {
   pricing: {
     eyebrow: '定价',
     title: '产品价格与权益',
-    intro: 'Inkpai 提供免费基础版，以及一次性购买 12 个月使用权的 Plus。图片书摘免费使用。',
+    intro: 'Inkpai 提供免费的基础版，以及一次性购买 12 个月使用权的 Inkpai Plus。图片书摘免费使用。',
     inkpaiKicker: '微信公众号排版工具',
     openInkpai: '打开 Inkpai →',
     plans: [
       {
-        name: 'Inkpai 基础版',
+        name: '基础版（免费）',
         price: '免费',
         billing: '无需付款',
-        description: '完成公众号文章排版所需的基础功能。',
-        features: ['完整基础排版工具', '8 套基础主题', '图片、表格与手机预览', '一键复制到公众号', '本地草稿自动保存'],
+        description: '完成日常公众号文章排版所需的基础功能。',
+        features: ['完整基础排版工具', '8 套基础主题与基础模板', '内置基础模型（固定槽位填稿）', '支持自带模型（API Key，不扣平台积分）', '一键复制到公众号'],
         action: '使用基础版',
       },
       {
@@ -85,14 +85,15 @@ export const zh: Dictionary = {
         period: '/ 12 个月',
         priceTag: '限时',
         billing: '一次性购买 12 个月使用权，不自动续费。到期后如需继续使用，请重新购买。',
-        description: '供需要更多版式与导出能力的创作者使用。',
-        features: ['包含基础版全部功能', 'AI 辅助文章排版', 'Plus 高级排版样式与组件', '图片与素材排版工具', '使用期内持续更新的会员功能'],
+        description: '包含基础版全部能力，适合需要专业模型与更多模板的创作者。',
+        features: ['包含基础版全部能力', '内置专业模型（支持动态调整模板模块与深度排版）', '每月 1,000 积分：每次专业模型排版消耗 10 积分，每日上限 150 积分，次月重置，不结转', '积分用完后，自动切回基础模型，也可使用自带模型', '解锁全部高级风格与精美模板', '无水印导出（社交卡片不带 Inkpai 页脚）', '1GB 云文档空间'],
         action: '立即购买',
       },
     ],
     purchaseTitle: '购买与生效',
     purchaseBody:
       '登录 Inkpai 账号后付款，使用权绑定当前账号。以美元计价，最终金额以 Waffo 结账页为准。',
+    referralNote: '邀请好友：好友通过专属邀请链接首次注册并登录后，双方各得 3 天 Plus 权益，含全部付费模板及每日 50 专业模型积分。单账号每月最多获赠 10 次。',
     paymentMethodsLabel: '支持的付款方式',
     paymentNames: {
       visa: 'Visa',
@@ -116,8 +117,8 @@ export const zh: Dictionary = {
   about: {
     eyebrow: '关于',
     title: '关于 Meyracle',
-    intro: 'Meyracle 是由 MEYRA 独立开发和运营的产品品牌。目前包括 Inkpai 与图片书摘。',
-    meyraBody: '负责产品、设计与开发。新的产品完成后，也会收录在 Meyracle。',
+    intro: 'Meyracle 是一个产品品牌。Inkpai 是 Meyracle 旗下的 AI 公众号排版平台，此外还有图片书摘。',
+    meyraBody: '专注产品、设计与开发。新的产品完成后，也会收录在 Meyracle。',
     contactTitle: '联系方式',
     wechat: '微信',
     email: '邮箱',
