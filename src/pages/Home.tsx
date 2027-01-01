@@ -10,7 +10,7 @@ import { cn } from '../lib/cn'
 import './Home.css'
 
 const cardLinkClassName = cn(
-  'apple-press mt-6 inline-flex min-h-11 items-center justify-center self-start rounded-full bg-cta px-5 text-[14px] font-medium tracking-[-0.01em] text-cta-text hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+  'apple-press mt-6 inline-flex min-h-11 items-center justify-center self-start rounded-full bg-surface-secondary px-5 text-[14px] font-medium tracking-[-0.01em] text-text-primary hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
 )
 
 function HomeCardEntry({ item }: { item: HomeCard }) {

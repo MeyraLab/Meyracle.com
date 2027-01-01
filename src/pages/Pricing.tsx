@@ -61,7 +61,7 @@ export function Pricing() {
               <article
                 key={plan.name}
                 className={`apple-card relative flex h-full flex-col p-6 sm:p-8 ${
-                  plan.featured ? 'ring-2 ring-cta/85' : ''
+                  plan.featured ? 'ring-1 ring-border-strong' : ''
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -69,7 +69,7 @@ export function Pricing() {
                     {plan.name}
                   </h3>
                   {plan.priceTag ? (
-                    <span className="inline-flex shrink-0 items-center rounded-full bg-cta px-3 py-1 text-[11px] font-medium tracking-wide text-cta-text">
+                    <span className="inline-flex shrink-0 items-center rounded-full bg-surface-secondary px-3 py-1 text-[11px] font-medium tracking-wide text-text-primary">
                       {plan.priceTag}
                     </span>
                   ) : null}
@@ -155,7 +155,7 @@ export function Pricing() {
               href="https://bk.meyracle.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-press mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-6 text-[14px] font-medium tracking-[-0.01em] text-cta-text hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              className="apple-press mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-secondary px-6 text-[14px] font-medium tracking-[-0.01em] text-text-primary hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <span>{p.openExcerpt}</span>
               <ExternalLink className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
