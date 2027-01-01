@@ -72,7 +72,7 @@ export function VenturePage() {
             <p className="text-base text-text-secondary">{t.products.notFound}</p>
             <Link
               to="/products"
-              className="apple-press mt-6 inline-flex min-h-11 items-center rounded-full bg-cta px-6 text-[14px] font-medium text-cta-text hover:bg-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="apple-press mt-6 inline-flex min-h-11 items-center rounded-full bg-surface-secondary px-6 text-[14px] font-medium text-text-primary hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {t.products.viewCatalog}
             </Link>
