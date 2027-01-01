@@ -3,15 +3,15 @@ import type { Dictionary } from '../types'
 export const ko: Dictionary = {
   htmlLang: 'ko',
   studio: {
-    tagline: '혼자 만드는 디지털 제품',
-    description: 'MEYRA가 만듭니다. 지금은 Inkpai와 글귀 카드가 있어요.',
+    tagline: '디지털 제품과 온라인 도구',
+    description: 'Inkpai는 Meyracle이 선보이는 AI 위챗 공식 계정 편집 플랫폼입니다. 글귀 카드도 함께 제공합니다.',
   },
   offerings: {
     inkpai: {
       name: 'Inkpai',
-      kicker: '위챗 공식 계정 편집 도구',
-      tagline: '위챗 글 편집',
-      summary: '글을 붙여 넣고 스타일을 고른 뒤, 위챗 공식 계정 관리 화면에 복사하면 끝.',
+      kicker: 'AI 위챗 공식 계정 편집 플랫폼',
+      tagline: 'AI 위챗 글 편집',
+      summary: 'Inkpai는 Meyracle이 선보이는 AI 위챗 공식 계정 편집 플랫폼입니다. 글을 붙여 넣고 스타일을 고른 뒤, 관리 화면에 복사하면 끝.',
       audience: '위챗 공식 계정에 직접 글을 올리는 분께 맞습니다.',
       howTo: '글을 붙여 넣고, 스타일을 고르고, 관리 화면에 복사하세요.',
       cta: 'Inkpai 열기',
@@ -59,7 +59,7 @@ export const ko: Dictionary = {
   products: {
     eyebrow: '제품',
     title: '전체 제품',
-    intro: 'Inkpai는 위챗 글 편집을, 글귀 카드는 글을 이미지로 만드는 일을 돕습니다.',
+    intro: 'Inkpai는 Meyracle이 선보이는 AI 위챗 공식 계정 편집 플랫폼입니다. 글귀 카드는 글을 이미지로 만들어 줍니다.',
     notFound: '제품을 찾을 수 없습니다',
     viewCatalog: '전체 제품 보기',
     viewPricing: '요금과 혜택 보기',
@@ -67,17 +67,17 @@ export const ko: Dictionary = {
   pricing: {
     eyebrow: '요금',
     title: '요금과 혜택',
-    intro: 'Inkpai는 무료 베이직과, 12개월 이용권을 한 번에 구매하는 Plus가 있습니다. 글귀 카드는 무료입니다.',
+    intro: 'Inkpai는 무료 플랜과, 12개월 이용권을 한 번에 구매하는 Inkpai Plus가 있습니다. 글귀 카드는 무료입니다.',
     inkpaiKicker: '위챗 공식 계정 편집 도구',
     openInkpai: 'Inkpai 열기 →',
     plans: [
       {
-        name: 'Inkpai 베이직',
+        name: '무료 플랜',
         price: '무료',
         billing: '결제 필요 없음',
-        description: '위챗 글을 편집하는 데 필요한 기본 기능을 담았습니다.',
-        features: ['기본 편집 도구 전체', '기본 테마 8종', '이미지·표·모바일 미리보기', '위챗으로 원클릭 복사', '임시 저장본 자동 로컬 저장'],
-        action: '베이직 사용하기',
+        description: '일상적인 위챗 글 편집에 필요한 기본 기능을 담았습니다.',
+        features: ['기본 편집 도구 전체', '기본 테마 8종과 기본 템플릿', '기본 모델 내장(템플릿의 고정 칸에 내용 채우기)', '내 모델 사용 지원(API 키, 플랫폼 크레딧 차감 없음)', '위챗으로 원클릭 복사'],
+        action: '무료 플랜 사용하기',
       },
       {
         name: 'Inkpai Plus',
@@ -85,14 +85,15 @@ export const ko: Dictionary = {
         period: '/ 12개월',
         priceTag: '기간 한정',
         billing: '12개월 이용권을 한 번에 구매하며, 자동 갱신되지 않습니다. 기간이 끝난 뒤에도 쓰시려면 다시 구매해 주세요.',
-        description: '더 다양한 레이아웃과 내보내기 기능이 필요한 크리에이터를 위한 플랜입니다.',
-        features: ['베이직의 모든 기능', 'AI 글 편집 도우미', 'Plus 전용 고급 스타일과 컴포넌트', '이미지·소재 편집 도구', '이용 기간 동안 계속 업데이트되는 멤버 기능'],
+        description: '무료 플랜의 모든 기능을 포함하며, 전문 모델과 더 많은 템플릿이 필요한 크리에이터를 위한 플랜입니다.',
+        features: ['무료 플랜의 모든 기능', '전문 모델 내장(템플릿 모듈을 동적으로 조정하는 심층 편집)', '매월 1,000 크레딧: 전문 모델 편집 1회에 10 크레딧, 하루 최대 150 크레딧. 다음 달에 초기화되며 이월되지 않습니다', '크레딧을 다 쓰면 기본 모델로 자동 전환되며, 내 모델도 사용할 수 있습니다', '모든 고급 스타일과 감각적인 템플릿', '워터마크 없는 내보내기(소셜 카드에 Inkpai 바닥글 없음)', '클라우드 문서 공간 1GB'],
         action: '지금 구매',
       },
     ],
     purchaseTitle: '구매와 적용',
     purchaseBody:
       'Inkpai 계정에 로그인한 뒤 결제해 주세요. 이용권은 현재 계정에 연결됩니다. 미국 달러로 책정되며, 최종 금액은 Waffo 결제 페이지에 표시된 금액을 기준으로 합니다.',
+    referralNote: '친구 초대: 친구가 전용 초대 링크로 처음 가입하고 로그인하면 양쪽 모두 Plus 혜택 3일을 받습니다. 모든 유료 템플릿과 하루 50 전문 모델 크레딧이 포함됩니다. 계정당 한 달에 최대 10회까지 받을 수 있습니다.',
     paymentMethodsLabel: '지원되는 결제 수단',
     paymentNames: {
       visa: 'Visa',
@@ -116,7 +117,7 @@ export const ko: Dictionary = {
   about: {
     eyebrow: '소개',
     title: 'Meyracle 소개',
-    intro: 'Meyracle은 MEYRA가 혼자 만들고 운영하는 제품 브랜드입니다. 지금은 Inkpai와 글귀 카드가 있습니다.',
+    intro: 'Meyracle은 제품 브랜드입니다. Inkpai는 Meyracle이 선보이는 AI 위챗 공식 계정 편집 플랫폼이며, 글귀 카드도 함께 제공합니다.',
     meyraBody: '제품 기획, 디자인, 개발을 맡고 있습니다. 새 제품이 완성되면 이곳 Meyracle에 더해집니다.',
     contactTitle: '연락처',
     wechat: '위챗',
