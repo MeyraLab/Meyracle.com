@@ -3,15 +3,15 @@ import type { Dictionary } from '../types'
 export const ja: Dictionary = {
   htmlLang: 'ja',
   studio: {
-    tagline: '個人でつくるデジタルプロダクト',
-    description: 'MEYRA が開発しています。現在は Inkpai と引用カードの 2 つです。',
+    tagline: 'デジタルプロダクトとオンラインツール',
+    description: 'Inkpai は、Meyracle が提供する AI による WeChat 公式アカウント向け組版プラットフォームです。ほかに引用カードもあります。',
   },
   offerings: {
     inkpai: {
       name: 'Inkpai',
-      kicker: 'WeChat 公式アカウント向け組版ツール',
-      tagline: 'WeChat 記事のレイアウト',
-      summary: '記事を貼り付けてスタイルを選び、WeChat 公式アカウントの管理画面にコピーするだけ。',
+      kicker: 'AI による WeChat 公式アカウント向け組版プラットフォーム',
+      tagline: 'AI による WeChat 記事のレイアウト',
+      summary: 'Inkpai は、Meyracle が提供する AI による WeChat 公式アカウント向け組版プラットフォームです。記事を貼り付けてスタイルを選び、管理画面にコピーするだけ。',
       audience: 'WeChat 公式アカウントで記事を発信している方に。',
       howTo: '記事を貼り付け、スタイルを選び、管理画面にコピーします。',
       cta: 'Inkpai を開く',
@@ -59,7 +59,7 @@ export const ja: Dictionary = {
   products: {
     eyebrow: 'プロダクト',
     title: 'プロダクト一覧',
-    intro: 'Inkpai は WeChat 記事のレイアウトに、引用カードは文字の画像化に。',
+    intro: 'Inkpai は、Meyracle が提供する AI による WeChat 公式アカウント向け組版プラットフォームです。引用カードは文字の画像化に。',
     notFound: 'プロダクトが見つかりません',
     viewCatalog: 'プロダクト一覧を見る',
     viewPricing: '料金と特典を見る',
@@ -67,17 +67,17 @@ export const ja: Dictionary = {
   pricing: {
     eyebrow: '料金',
     title: '料金と特典',
-    intro: 'Inkpai には無料のベーシックと、12 か月分の利用権を一括購入する Plus があります。引用カードは無料です。',
+    intro: 'Inkpai には無料プランと、12 か月分の利用権を一括購入する Inkpai Plus があります。引用カードは無料です。',
     inkpaiKicker: 'WeChat 公式アカウント向け組版ツール',
     openInkpai: 'Inkpai を開く →',
     plans: [
       {
-        name: 'Inkpai ベーシック',
+        name: '無料プラン',
         price: '無料',
         billing: 'お支払い不要',
-        description: 'WeChat 記事のレイアウトに必要な基本機能をそろえています。',
-        features: ['基本の組版ツール一式', 'ベーシックテーマ 8 種', '画像・表・スマホプレビュー', 'ワンクリックで WeChat にコピー', '下書きをローカルに自動保存'],
-        action: 'ベーシックを使う',
+        description: '日常の WeChat 記事のレイアウトに必要な基本機能をそろえています。',
+        features: ['基本の組版ツール一式', '基本テーマ 8 種と基本テンプレート', '基本モデルを内蔵（テンプレートの固定枠に流し込み）', '自分のモデルを利用可能（API キー、プラットフォームのクレジットは消費しません）', 'ワンクリックで WeChat にコピー'],
+        action: '無料プランを使う',
       },
       {
         name: 'Inkpai Plus',
@@ -85,14 +85,15 @@ export const ja: Dictionary = {
         period: '/ 12 か月',
         priceTag: '期間限定',
         billing: '12 か月分の利用権を一括購入。自動更新はありません。期間終了後も使う場合は、あらためてご購入ください。',
-        description: 'より多くのレイアウトや書き出し機能が必要なクリエイター向け。',
-        features: ['ベーシックの全機能', 'AI による記事レイアウト補助', 'Plus 限定のスタイルとコンポーネント', '画像・素材のレイアウトツール', '期間中に追加・更新されるメンバー機能'],
+        description: '無料プランの全機能に加え、プロモデルやより多くのテンプレートを使いたいクリエイター向け。',
+        features: ['無料プランの全機能', 'プロモデルを内蔵（テンプレートのモジュールを動的に調整し、より深くレイアウト）', '毎月 1,000 クレジット：プロモデルでのレイアウト 1 回につき 10 クレジット、1 日の上限は 150 クレジット。翌月にリセットされ、繰り越しはありません', 'クレジットを使い切ると基本モデルに自動で切り替わります。自分のモデルも使えます', 'すべての上級スタイルと上質なテンプレート', '透かしなしの書き出し（ソーシャルカードに Inkpai のフッターが付きません）', 'クラウドドキュメント容量 1GB'],
         action: '今すぐ購入',
       },
     ],
     purchaseTitle: '購入と利用開始',
     purchaseBody:
       'Inkpai アカウントにログインしてからお支払いください。利用権は現在のアカウントにひも付きます。価格は米ドル建てで、最終的な金額は Waffo の決済ページの表示に準じます。',
+    referralNote: '友だち招待：専用の招待リンクから友だちが初めて登録してログインすると、双方に 3 日間の Plus 特典が付与されます。すべての有料テンプレートと、1 日 50 のプロモデルクレジットが含まれます。1 アカウントにつき月 10 回までです。',
     paymentMethodsLabel: '対応している支払い方法',
     paymentNames: {
       visa: 'Visa',
@@ -116,8 +117,8 @@ export const ja: Dictionary = {
   about: {
     eyebrow: '概要',
     title: 'Meyracle について',
-    intro: 'Meyracle は、MEYRA が個人で開発・運営しているプロダクトブランドです。現在は Inkpai と引用カードを提供しています。',
-    meyraBody: 'プロダクト、デザイン、開発を担当。新しいプロダクトができたら、ここ Meyracle に加わります。',
+    intro: 'Meyracle はプロダクトブランドです。Inkpai は、Meyracle が提供する AI による WeChat 公式アカウント向け組版プラットフォームで、ほかに引用カードも提供しています。',
+    meyraBody: 'プロダクト、デザイン、開発を手がけています。新しいプロダクトができたら、ここ Meyracle に加わります。',
     contactTitle: '連絡先',
     wechat: 'WeChat',
     email: 'メール',

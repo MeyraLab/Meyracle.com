@@ -95,7 +95,7 @@ export function Pricing() {
                         className="mt-0.5 h-4 w-4 shrink-0 stroke-[2] text-text-primary"
                         aria-hidden="true"
                       />
-                      <span>{feature}</span>
+                      <span className="min-w-0">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -123,6 +123,9 @@ export function Pricing() {
             </h3>
             <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-text-secondary">
               {p.purchaseBody}
+            </p>
+            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-text-secondary">
+              {p.referralNote}
             </p>
             <PaymentMethodMarks
               label={p.paymentMethodsLabel}

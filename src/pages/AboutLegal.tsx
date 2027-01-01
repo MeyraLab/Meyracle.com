@@ -112,7 +112,7 @@ export function About() {
           <div className="mt-7 space-y-8 text-base leading-relaxed text-text-secondary">
             <p>{t.about.intro}</p>
             <section className="space-y-2.5 border-t border-border pt-7">
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">MEYRA</h2>
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">Meyracle</h2>
               <p>{t.about.meyraBody}</p>
             </section>
             <section className="space-y-2.5 border-t border-border pt-7">
